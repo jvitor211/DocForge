@@ -1,0 +1,1 @@
+"""Pacote store — persistência SQLite."""

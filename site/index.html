@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocForge — PDFs & Planilhas → Dados IA-ready</title>
+  <meta name="description"
+    content="DocForge transforma PDFs e planilhas em dados limpos e estruturados, prontos para LLMs, RAG e automação. CLI + API de alta precisão." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">&#9874;</span>
+        <span class="logo-text">Doc<span class="logo-accent">Forge</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Recursos</a>
+        <a href="#how-it-works">Como Funciona</a>
+        <a href="#api">API</a>
+        <a href="#cli">CLI</a>
+      </div>
+      <div class="nav-actions">
+        <a href="https://github.com/jvitor211/DocForge#readme" target="_blank" class="btn btn-ghost">Docs</a>
+        <a href="#cli" class="btn btn-primary">
+          <span>Começar Agora</span>
+          <span class="btn-arrow">&rarr;</span>
+        </a>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="grid-pattern"></div>
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+      <div class="glow glow-3"></div>
+    </div>
+    <div class="hero-container">
+      <div class="hero-badge" data-animate="fade-up">
+        <span class="badge-dot"></span>
+        <span>Open Source & Poderoso</span>
+      </div>
+      <h1 class="hero-title" data-animate="fade-up" data-delay="100">
+        Transforme PDFs & Planilhas em<br />
+        <span class="gradient-text">dados prontos para IA</span>
+      </h1>
+      <p class="hero-subtitle" data-animate="fade-up" data-delay="200">
+        Extraia texto, tabelas e metadados com alta precisão. Estruture em JSON padronizado,
+        pronto para LLMs, RAG e automação. CLI + API em uma única ferramenta.
+      </p>
+      <div class="hero-cta" data-animate="fade-up" data-delay="300">
+        <a href="#cli" class="btn btn-primary btn-lg">
+          <span>Começar Gratuitamente</span>
+        </a>
+        <a href="#api" class="btn btn-outline btn-lg">
+          <span>Ver Documentação</span>
+        </a>
+      </div>
+      <div class="hero-stats" data-animate="fade-up" data-delay="400">
+        <div class="stat">
+          <span class="stat-number" data-count="99">0</span><span class="stat-suffix">%</span>
+          <span class="stat-label">Precisão em tabelas</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" data-count="50">0</span><span class="stat-suffix">x</span>
+          <span class="stat-label">Mais rápido que manual</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" data-count="3">0</span>
+          <span class="stat-label">Formatos suportados</span>
+        </div>
+      </div>
+
+      <!-- HERO CODE PREVIEW -->
+      <div class="hero-code" data-animate="fade-up" data-delay="500">
+        <div class="code-window">
+          <div class="code-header">
+            <div class="code-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="code-tabs">
+              <button class="code-tab active" data-tab="python">Python</button>
+              <button class="code-tab" data-tab="cli">CLI</button>
+              <button class="code-tab" data-tab="output">Output</button>
+            </div>
+          </div>
+          <div class="code-body">
+            <pre class="code-content active" id="tab-python"><code><span class="code-comment"># pip install docforge</span>
+<span class="code-keyword">from</span> <span class="code-module">docforge</span> <span class="code-keyword">import</span> DocForge
+
+app = DocForge()
+
+<span class="code-comment"># Extraia dados de qualquer PDF ou planilha</span>
+result = app.parse(<span class="code-string">"relatorio-financeiro.pdf"</span>)
+
+<span class="code-comment"># JSON estruturado com tabelas + metadados</span>
+<span class="code-keyword">print</span>(result.pages[<span class="code-number">0</span>].tables)
+<span class="code-comment"># → [{ rows: [...], columns: [...], confidence: 0.97 }]</span></code></pre>
+            <pre class="code-content" id="tab-cli"><code><span class="code-comment"># Ingerir todos os documentos de um diretório</span>
+$ docforge ingest ./documentos --project meu-projeto
+
+<span class="code-success">✓ 47 arquivos ingeridos</span>
+<span class="code-warning">⚠ 2 arquivos ignorados (duplicados)</span>
+<span class="code-info">⏱ Tempo total: 12.3s</span>
+
+<span class="code-comment"># Fazer uma pergunta sobre os dados</span>
+$ docforge query meu-projeto <span class="code-string">"qual o faturamento Q3?"</span>
+
+<span class="code-success">📄 relatorio-q3.pdf</span> (pág. 4, tabela 2)
+  Faturamento Q3 2024: R$ 2.847.000,00
+  <span class="code-dim">Confiança: 98% | Ref: row 3, col B</span></code></pre>
+            <pre class="code-content" id="tab-output"><code><span class="code-comment">// Output JSON estruturado do DocForge</span>
+{
+  <span class="code-key">"document"</span>: {
+    <span class="code-key">"path"</span>: <span class="code-string">"relatorio-financeiro.pdf"</span>,
+    <span class="code-key">"type"</span>: <span class="code-string">"pdf"</span>,
+    <span class="code-key">"sha256"</span>: <span class="code-string">"a1b2c3..."</span>,
+    <span class="code-key">"pages"</span>: [
+      {
+        <span class="code-key">"page_number"</span>: <span class="code-number">1</span>,
+        <span class="code-key">"text_blocks"</span>: [<span class="code-string">"..."</span>],
+        <span class="code-key">"tables"</span>: [{
+          <span class="code-key">"rows"</span>: [[<span class="code-string">"Item"</span>, <span class="code-string">"Valor"</span>]],
+          <span class="code-key">"confidence"</span>: <span class="code-number">0.97</span>
+        }]
+      }
+    ]
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FORMATOS SUPORTADOS ═══════════════ -->
+  <section class="formats-section" id="formats">
+    <div class="section-container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-badge">&#9641; Formatos</span>
+        <h2>Clique para ver um <span class="gradient-text">exemplo real</span></h2>
+        <p>Cada formato gera JSON estruturado com metadados, tabelas e referências de origem.</p>
+      </div>
+      <div class="formats-tabs" data-animate="fade-up" data-delay="100">
+        <button class="format-tab active" data-format="pdf">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <polyline points="10 9 9 9 8 9" />
+          </svg>
+          PDF
+        </button>
+        <button class="format-tab" data-format="xlsx">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <line x1="3" y1="9" x2="21" y2="9" />
+            <line x1="3" y1="15" x2="21" y2="15" />
+            <line x1="9" y1="3" x2="9" y2="21" />
+            <line x1="15" y1="3" x2="15" y2="21" />
+          </svg>
+          XLSX
+        </button>
+        <button class="format-tab" data-format="csv">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          CSV
+        </button>
+      </div>
+      <div class="formats-examples" data-animate="fade-up" data-delay="200">
+        <!-- PDF Example -->
+        <div class="format-example active" id="format-pdf">
+          <div class="code-window">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot red"></span><span class="dot yellow"></span><span
+                  class="dot green"></span></div>
+              <span class="code-filename">output_pdf.json</span>
+            </div>
+            <div class="code-body">
+              <pre><code>{
+  <span class="code-key">"file_type"</span>: <span class="code-string">"pdf"</span>,
+  <span class="code-key">"pdf"</span>: {
+    <span class="code-key">"page_count"</span>: <span class="code-number">1</span>,
+    <span class="code-key">"pages"</span>: [{
+      <span class="code-key">"page_number"</span>: <span class="code-number">1</span>,
+      <span class="code-key">"text_blocks"</span>: [{
+        <span class="code-key">"text"</span>: <span class="code-string">"Demonstrativo de Pagamento Mensal..."</span>
+      }],
+      <span class="code-key">"tables"</span>: [{
+        <span class="code-key">"columns"</span>: [<span class="code-string">"Evento"</span>, <span class="code-string">"Ref"</span>, <span class="code-string">"Proventos"</span>, <span class="code-string">"Descontos"</span>],
+        <span class="code-key">"rows"</span>: [
+          [<span class="code-string">"Salario Mensal"</span>, <span class="code-string">"30"</span>, <span class="code-string">"5.846,26"</span>, <span class="code-string">"0,00"</span>],
+          [<span class="code-string">"Desconto INSS"</span>, <span class="code-string">"14"</span>, <span class="code-string">"0,00"</span>, <span class="code-string">"663,98"</span>]
+        ],
+        <span class="code-key">"confidence"</span>: <span class="code-number">0.85</span>,
+        <span class="code-key">"bbox"</span>: [<span class="code-number">11.34</span>, <span class="code-number">243.78</span>, <span class="code-number">583.94</span>, <span class="code-number">374.18</span>]
+      }]
+    }]
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+        <!-- XLSX Example -->
+        <div class="format-example" id="format-xlsx">
+          <div class="code-window">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot red"></span><span class="dot yellow"></span><span
+                  class="dot green"></span></div>
+              <span class="code-filename">output_xlsx.json</span>
+            </div>
+            <div class="code-body">
+              <pre><code>{
+  <span class="code-key">"file_type"</span>: <span class="code-string">"xlsx"</span>,
+  <span class="code-key">"spreadsheet"</span>: {
+    <span class="code-key">"sheets"</span>: [{
+      <span class="code-key">"name"</span>: <span class="code-string">"Vendas"</span>,
+      <span class="code-key">"row_count"</span>: <span class="code-number">5</span>,
+      <span class="code-key">"has_merged_cells"</span>: <span class="code-number">true</span>,
+      <span class="code-key">"tables"</span>: [{
+        <span class="code-key">"columns"</span>: [<span class="code-string">"Produto"</span>, <span class="code-string">"Qtd"</span>, <span class="code-string">"Preco"</span>, <span class="code-string">"Total"</span>],
+        <span class="code-key">"rows"</span>: [
+          [<span class="code-string">"Notebook Pro"</span>, <span class="code-string">"120"</span>, <span class="code-string">"4500.0"</span>, <span class="code-string">"540000.0"</span>],
+          [<span class="code-string">"Monitor 27''"</span>, <span class="code-string">"85"</span>, <span class="code-string">"1800.0"</span>, <span class="code-string">"153000.0"</span>]
+        ],
+        <span class="code-key">"confidence"</span>: <span class="code-number">0.95</span>,
+        <span class="code-key">"source_ref"</span>: {
+          <span class="code-key">"sheet"</span>: <span class="code-string">"Vendas"</span>,
+          <span class="code-key">"cell_range"</span>: <span class="code-string">"A2:D6"</span>
+        }
+      }]
+    }]
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+        <!-- CSV Example -->
+        <div class="format-example" id="format-csv">
+          <div class="code-window">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot red"></span><span class="dot yellow"></span><span
+                  class="dot green"></span></div>
+              <span class="code-filename">output_csv.json</span>
+            </div>
+            <div class="code-body">
+              <pre><code>{
+  <span class="code-key">"file_type"</span>: <span class="code-string">"csv"</span>,
+  <span class="code-key">"spreadsheet"</span>: {
+    <span class="code-key">"sheets"</span>: [{
+      <span class="code-key">"name"</span>: <span class="code-string">"sample"</span>,
+      <span class="code-key">"row_count"</span>: <span class="code-number">6</span>,
+      <span class="code-key">"tables"</span>: [{
+        <span class="code-key">"columns"</span>: [<span class="code-string">"Item"</span>, <span class="code-string">"Quantidade"</span>, <span class="code-string">"Preco_Unit"</span>, <span class="code-string">"Total"</span>, <span class="code-string">"Status"</span>],
+        <span class="code-key">"rows"</span>: [
+          [<span class="code-string">"Produto A"</span>, <span class="code-string">"100"</span>, <span class="code-string">"25.50"</span>, <span class="code-string">"2550.00"</span>, <span class="code-string">"Ativo"</span>],
+          [<span class="code-string">"Produto B"</span>, <span class="code-string">"200"</span>, <span class="code-string">"15.75"</span>, <span class="code-string">"3150.00"</span>, <span class="code-string">"Ativo"</span>]
+        ],
+        <span class="code-key">"confidence"</span>: <span class="code-number">0.90</span>,
+        <span class="code-key">"source_ref"</span>: {
+          <span class="code-key">"delimiter"</span>: <span class="code-string">","</span>,
+          <span class="code-key">"encoding"</span>: <span class="code-string">"utf-8"</span>,
+          <span class="code-key">"column_types"</span>: { <span class="code-key">"Quantidade"</span>: <span class="code-string">"numeric"</span> }
+        }
+      }]
+    }]
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FEATURES ═══════════════ -->
+  <section class="features" id="features">
+    <div class="section-container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-badge">Recursos</span>
+        <h2>Tudo que você precisa para<br /><span class="gradient-text">dominar seus documentos</span></h2>
+        <p>Extração inteligente, estruturação automática e busca semântica — tudo em uma ferramenta.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card feature-card-lg" data-animate="fade-up">
+          <div class="feature-icon-wrap">
+            <span class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                <line x1="11" y1="8" x2="11" y2="14" />
+                <line x1="8" y1="11" x2="14" y2="11" />
+              </svg></span>
+          </div>
+          <h3>Extração de Alta Precisão</h3>
+          <p>Motor de parsing avançado que detecta tabelas, headers, merges e layouts complexos em PDFs e planilhas com
+            <strong>97%+ de precisão</strong>.
+          </p>
+          <div class="feature-visual">
+            <div class="extraction-demo">
+              <div class="extract-source">
+                <span class="extract-label">PDF Original</span>
+                <div class="extract-table-preview">
+                  <div class="table-row header"><span>Item</span><span>Q3</span><span>Q4</span></div>
+                  <div class="table-row"><span>Receita</span><span>2.8M</span><span>3.1M</span></div>
+                  <div class="table-row"><span>Custo</span><span>1.2M</span><span>1.4M</span></div>
+                </div>
+              </div>
+              <div class="extract-arrow">&rarr;</div>
+              <div class="extract-result">
+                <span class="extract-label">JSON Estruturado</span>
+                <div class="extract-json">
+                  <code>{ "rows": [...], "confidence": 0.98 }</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card" data-animate="fade-up" data-delay="100">
+          <div class="feature-icon-wrap">
+            <span class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path
+                  d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg></span>
+          </div>
+          <h3>RAG-Ready</h3>
+          <p>Chunks inteligentes com metadados e referências de origem. Pronto para alimentar seus LLMs e pipelines de
+            IA.</p>
+        </div>
+
+        <div class="feature-card" data-animate="fade-up" data-delay="200">
+          <div class="feature-icon-wrap">
+            <span class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg></span>
+          </div>
+          <h3>Ingestão Incremental</h3>
+          <p>SHA-256 hashing garante que apenas arquivos modificados sejam reprocessados. Zero trabalho duplicado.</p>
+        </div>
+
+        <div class="feature-card" data-animate="fade-up" data-delay="100">
+          <div class="feature-icon-wrap">
+            <span class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg></span>
+          </div>
+          <h3>Busca Semântica</h3>
+          <p>Pergunte em linguagem natural e obtenha trechos relevantes com referências exatas (arquivo, página,
+            célula).</p>
+        </div>
+
+        <div class="feature-card" data-animate="fade-up" data-delay="200">
+          <div class="feature-icon-wrap">
+            <span class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg></span>
+          </div>
+          <h3>Auditável</h3>
+          <p>Todo resultado inclui referência precisa de origem: arquivo, página, sheet, range de células.
+            Rastreabilidade total.</p>
+        </div>
+
+        <div class="feature-card" data-animate="fade-up" data-delay="300">
+          <div class="feature-icon-wrap">
+            <span class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+              </svg></span>
+          </div>
+          <h3>Multi-formato</h3>
+          <p>PDF (texto + tabelas), XLSX (com merges e headers), CSV. Um schema unificado para todos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-badge">Pipeline</span>
+        <h2>Como o DocForge <span class="gradient-text">funciona</span></h2>
+        <p>De documentos brutos a dados estruturados em 4 passos automáticos.</p>
+      </div>
+
+      <div class="pipeline">
+        <div class="pipeline-step" data-animate="fade-up">
+          <div class="step-number">01</div>
+          <div class="step-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" />
+            </svg></div>
+          <h3>Escanear</h3>
+          <p>Aponte para um diretório. O scanner varre recursivamente, identifica arquivos suportados e calcula hashes.
+          </p>
+        </div>
+        <div class="pipeline-connector">
+          <div class="connector-line"></div>
+        </div>
+        <div class="pipeline-step" data-animate="fade-up" data-delay="100">
+          <div class="step-number">02</div>
+          <div class="step-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <polyline points="4 7 4 4 20 4 20 7" />
+              <line x1="9" y1="20" x2="15" y2="20" />
+              <line x1="12" y1="4" x2="12" y2="20" />
+            </svg></div>
+          <h3>Extrair</h3>
+          <p>Parsers especializados extraem texto, tabelas, cabeçalhos e metadados com alta fidelidade.</p>
+        </div>
+        <div class="pipeline-connector">
+          <div class="connector-line"></div>
+        </div>
+        <div class="pipeline-step" data-animate="fade-up" data-delay="200">
+          <div class="step-number">03</div>
+          <div class="step-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+            </svg></div>
+          <h3>Normalizar</h3>
+          <p>Dados são padronizados em JSON unificado, chunkados e indexados com referências de origem.</p>
+        </div>
+        <div class="pipeline-connector">
+          <div class="connector-line"></div>
+        </div>
+        <div class="pipeline-step" data-animate="fade-up" data-delay="300">
+          <div class="step-number">04</div>
+          <div class="step-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg></div>
+          <h3>Consultar</h3>
+          <p>Busca semântica BM25 retorna trechos relevantes com referências exatas. RAG-ready.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ API SECTION ═══════════════ -->
+  <section class="api-section" id="api">
+    <div class="section-container">
+      <div class="api-grid">
+        <div class="api-info" data-animate="fade-up">
+          <span class="section-badge">API REST</span>
+          <h2>API completa<br /><span class="gradient-text">para suas integrações</span></h2>
+          <p>FastAPI com endpoints para criar projetos, ingerir documentos, listar arquivos e fazer consultas. JSON in,
+            JSON out.</p>
+          <div class="api-endpoints">
+            <div class="endpoint">
+              <span class="method post">POST</span>
+              <code>/projects</code>
+              <span class="endpoint-desc">Criar projeto</span>
+            </div>
+            <div class="endpoint">
+              <span class="method post">POST</span>
+              <code>/projects/{id}/ingest</code>
+              <span class="endpoint-desc">Ingerir documentos</span>
+            </div>
+            <div class="endpoint">
+              <span class="method get">GET</span>
+              <code>/projects/{id}/files</code>
+              <span class="endpoint-desc">Listar arquivos</span>
+            </div>
+            <div class="endpoint">
+              <span class="method post">POST</span>
+              <code>/projects/{id}/query</code>
+              <span class="endpoint-desc">Buscar contextos</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-code" data-animate="fade-up" data-delay="200">
+          <div class="code-window">
+            <div class="code-header">
+              <div class="code-dots">
+                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              </div>
+              <span class="code-filename">api_example.py</span>
+            </div>
+            <div class="code-body">
+              <pre><code><span class="code-keyword">import</span> <span class="code-module">requests</span>
+
+<span class="code-comment"># Criar projeto</span>
+r = requests.post(<span class="code-string">"http://localhost:8000/projects"</span>, 
+    json={<span class="code-key">"name"</span>: <span class="code-string">"financeiro-2024"</span>})
+project_id = r.json()[<span class="code-string">"id"</span>]
+
+<span class="code-comment"># Ingerir documentos</span>
+requests.post(
+    <span class="code-string">f"http://localhost:8000/projects/{project_id}/ingest"</span>,
+    json={<span class="code-key">"path"</span>: <span class="code-string">"./relatorios/"</span>}
+)
+
+<span class="code-comment"># Consultar dados</span>
+r = requests.post(
+    <span class="code-string">f"http://localhost:8000/projects/{project_id}/query"</span>,
+    json={<span class="code-key">"question"</span>: <span class="code-string">"faturamento trimestral"</span>}
+)
+
+<span class="code-keyword">for</span> result <span class="code-keyword">in</span> r.json()[<span class="code-string">"results"</span>]:
+    <span class="code-keyword">print</span>(result[<span class="code-string">"content"</span>], result[<span class="code-string">"source_ref"</span>])</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CLI SECTION ═══════════════ -->
+  <section class="cli-section" id="cli">
+    <div class="section-container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-badge">Terminal</span>
+        <h2>CLI poderoso e <span class="gradient-text">intuitivo</span></h2>
+        <p>Três comandos. Tudo que você precisa. Do diretório ao insight.</p>
+      </div>
+      <div class="cli-grid">
+        <div class="cli-card" data-animate="fade-up">
+          <div class="cli-card-header">
+            <span class="cli-cmd-icon">&gt;_</span>
+            <h4>docforge ingest</h4>
+          </div>
+          <div class="code-window code-sm">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot red"></span><span class="dot yellow"></span><span
+                  class="dot green"></span></div>
+            </div>
+            <div class="code-body">
+              <pre><code>$ docforge ingest ./docs --project relatorios
+
+<span class="code-success">✓ Escaneando diretório...</span>
+  Encontrados: 53 arquivos
+  PDF: 31 | XLSX: 18 | CSV: 4
+
+<span class="code-success">✓ Extraindo dados...</span>
+  ████████████████████░░ 89%
+
+<span class="code-success">✓ Concluído!</span>
+  📄 47 ingeridos | ⏭️ 6 ignorados
+  ⏱  14.2s | 🧩 312 chunks criados</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="cli-card" data-animate="fade-up" data-delay="100">
+          <div class="cli-card-header">
+            <span class="cli-cmd-icon">&gt;_</span>
+            <h4>docforge parse</h4>
+          </div>
+          <div class="code-window code-sm">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot red"></span><span class="dot yellow"></span><span
+                  class="dot green"></span></div>
+            </div>
+            <div class="code-body">
+              <pre><code>$ docforge parse balanco-2024.pdf
+
+<span class="code-success">✓ Tipo: PDF | Páginas: 12</span>
+<span class="code-success">✓ Tabelas detectadas: 8</span>
+<span class="code-success">✓ SHA-256: a1b2c3d4...</span>
+
+{
+  <span class="code-key">"pages"</span>: [
+    { <span class="code-key">"page"</span>: <span class="code-number">1</span>,
+      <span class="code-key">"tables"</span>: <span class="code-number">2</span>,
+      <span class="code-key">"text_blocks"</span>: <span class="code-number">5</span> }
+  ]
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="cli-card" data-animate="fade-up" data-delay="200">
+          <div class="cli-card-header">
+            <span class="cli-cmd-icon">&gt;_</span>
+            <h4>docforge query</h4>
+          </div>
+          <div class="code-window code-sm">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot red"></span><span class="dot yellow"></span><span
+                  class="dot green"></span></div>
+            </div>
+            <div class="code-body">
+              <pre><code>$ docforge query relatorios "margem EBITDA"
+
+<span class="code-success">Top 5 resultados:</span>
+
+<span class="code-number">1.</span> <span class="code-string">balanco-2024.pdf</span> (pág. 7)
+   "Margem EBITDA consolidada: 34.2%
+    representando crescimento de 8pp"
+   <span class="code-dim">Score: 0.94 | Tabela 3, Row 5</span>
+
+<span class="code-number">2.</span> <span class="code-string">report-q3.xlsx</span> (Sheet: Resumo)
+   "EBITDA acumulado: R$ 1.2B"
+   <span class="code-dim">Score: 0.87 | Célula D12</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ARCHITECTURE ═══════════════ -->
+  <section class="architecture-section">
+    <div class="section-container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-badge">Arquitetura</span>
+        <h2>Projetado para <span class="gradient-text">robustez</span></h2>
+        <p>Componentes modulares, cada um com responsabilidade única. Extensível e testável.</p>
+      </div>
+      <div class="arch-grid" data-animate="fade-up" data-delay="100">
+        <div class="arch-card">
+          <span class="arch-icon">&#x2302;</span>
+          <h4>scanner/</h4>
+          <p>Varredura de diretórios e hashing</p>
+        </div>
+        <div class="arch-card">
+          <span class="arch-icon">&#x25B6;</span>
+          <h4>parsers/pdf/</h4>
+          <p>Texto + tabelas + metadados</p>
+        </div>
+        <div class="arch-card">
+          <span class="arch-icon">&#x25A6;</span>
+          <h4>parsers/sheets/</h4>
+          <p>XLSX e CSV com detecção de merges</p>
+        </div>
+        <div class="arch-card">
+          <span class="arch-icon">&#x2699;</span>
+          <h4>normalizers/</h4>
+          <p>Padronização JSON unificada</p>
+        </div>
+        <div class="arch-card">
+          <span class="arch-icon">&#x2637;</span>
+          <h4>store/</h4>
+          <p>SQLite + repositórios</p>
+        </div>
+        <div class="arch-card">
+          <span class="arch-icon">&#x29C9;</span>
+          <h4>chunker/</h4>
+          <p>Chunking inteligente para RAG</p>
+        </div>
+        <div class="arch-card">
+          <span class="arch-icon">&#x2315;</span>
+          <h4>search/</h4>
+          <p>BM25 + ranking de resultados</p>
+        </div>
+        <div class="arch-card">
+          <span class="arch-icon">&#x21C4;</span>
+          <h4>api/</h4>
+          <p>FastAPI REST endpoints</p>
+        </div>
+        <div class="arch-card">
+          <span class="arch-icon">&gt;_</span>
+          <h4>cli/</h4>
+          <p>Typer commands</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing-section" id="pricing">
+    <div class="section-container">
+      <div class="section-header" data-animate="fade-up">
+        <span class="section-badge">Open Source</span>
+        <h2>100% gratuito e <span class="gradient-text">open source</span></h2>
+        <p>Self-hosted. Sem limites. Sem custos. Licenca MIT.</p>
+      </div>
+      <div class="pricing-grid pricing-single">
+        <div class="price-card price-card-featured" data-animate="fade-up">
+          <div class="price-header">
+            <span class="price-emoji">&#x2714;</span>
+            <h3>Community Edition</h3>
+            <div class="price-value"><span class="price-currency">R$</span>0<span class="price-period"> /para
+                sempre</span></div>
+          </div>
+          <ul class="price-features">
+            <li>CLI completo (ingest, parse, query, serve)</li>
+            <li>Parsers PDF + XLSX + CSV</li>
+            <li>Busca BM25 com ranking</li>
+            <li>API REST com FastAPI</li>
+            <li>Storage SQLite</li>
+            <li>Ingestao incremental (SHA-256)</li>
+            <li>Chunks RAG-ready com metadados</li>
+            <li>Self-hosted sem dependencias externas</li>
+          </ul>
+          <a href="https://github.com/jvitor211/DocForge" target="_blank" class="btn btn-primary btn-full">Ver no
+            GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CTA FINAL ═══════════════ -->
+  <section class="cta-section">
+    <div class="section-container">
+      <div class="cta-content" data-animate="fade-up">
+        <h2>Pronto para transformar seus<br /><span class="gradient-text">documentos em dados?</span></h2>
+        <p>Comece em menos de 1 minuto. Uma linha no terminal e seus PDFs viram JSON estruturado.</p>
+        <div class="cta-install">
+          <div class="code-window code-inline">
+            <div class="code-body">
+              <pre><code>pip install docforge</code></pre>
+            </div>
+            <button class="copy-btn" id="copyBtn" aria-label="Copiar"><svg width="16" height="16" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+              </svg></button>
+          </div>
+        </div>
+        <div class="cta-actions">
+          <a href="#api" class="btn btn-primary btn-lg">Documentação Completa</a>
+          <a href="https://github.com/jvitor211/DocForge" target="_blank" class="btn btn-ghost btn-lg">Star no
+            GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="logo-icon">&#9874;</span>
+            <span class="logo-text">Doc<span class="logo-accent">Forge</span></span>
+          </a>
+          <p>PDFs & Planilhas → Dados IA-ready.<br />Open source. Poderoso. Simples.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Produto</h4>
+          <a href="#features">Recursos</a>
+          <a href="#pricing">Preços</a>
+          <a href="#how-it-works">Como Funciona</a>
+          <a href="#formats">Formatos</a>
+        </div>
+        <div class="footer-links">
+          <h4>Desenvolvedores</h4>
+          <a href="#api">API Reference</a>
+          <a href="#cli">CLI</a>
+          <a href="https://github.com/jvitor211/DocForge" target="_blank">GitHub</a>
+          <a href="#formats">Exemplos</a>
+        </div>
+        <div class="footer-links">
+          <h4>Projeto</h4>
+          <a href="https://github.com/jvitor211/DocForge" target="_blank">Sobre</a>
+          <a href="https://github.com/jvitor211/DocForge" target="_blank">Contribuir</a>
+          <a href="mailto:contato@docforge.dev">Contato</a>
+          <a href="#">Licença MIT</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 DocForge. Open source sob licença MIT.</p>
+        <div class="footer-social">
+          <a href="https://github.com/jvitor211/DocForge" target="_blank" aria-label="GitHub"><svg width="18"
+              height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+            </svg></a>
+          <a href="#" aria-label="Twitter"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
